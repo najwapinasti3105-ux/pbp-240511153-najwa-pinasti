@@ -1,0 +1,774 @@
+﻿:root {
+  --obsidian: #090608;
+  --hero-dark: #161013;
+  --blush-bg: #f6eaee;
+  --blush-card: #fbf3f5;
+  --rose-pill: #f6b8ca;
+  --rose-pill-hover: #f29fb7;
+  --rose-border: rgba(248, 196, 212, 0.72);
+  --ink-dark: #281b20;
+  --ink-muted: #7b646c;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--sans);
+  background-color: var(--obsidian);
+  color: var(--ink-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Outer Dark Obsidian Canvas with Ambient Silk Ribbons */
+.obsidian-backdrop {
+  position: relative;
+  min-height: 100vh;
+  padding: 20px 14px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: radial-gradient(circle at 80% 18%, rgba(244, 162, 188, 0.16), transparent 42%),
+    radial-gradient(circle at 12% 72%, rgba(235, 148, 176, 0.14), transparent 45%),
+    #080507;
+}
+
+.ambient-ribbon {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(48px);
+  z-index: 0;
+}
+
+.ribbon-top {
+  width: 440px;
+  height: 440px;
+  top: -80px;
+  right: -60px;
+  background: radial-gradient(circle, rgba(255, 182, 203, 0.25), transparent 70%);
+}
+
+.ribbon-bottom {
+  width: 480px;
+  height: 480px;
+  bottom: -120px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(244, 152, 180, 0.22), transparent 70%);
+}
+
+/* Luminous Glowing Frame */
+.luminous-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1040px;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1.5px solid var(--rose-border);
+  box-shadow: 0 0 36px rgba(247, 178, 200, 0.35),
+    0 24px 70px rgba(0, 0, 0, 0.75);
+  background: var(--blush-bg);
+}
+
+/* ================= HERO SECTION ================= */
+.hero-section {
+  position: relative;
+  background: linear-gradient(145deg, #120d10 0%, #24191e 55%, #4a333b 100%);
+  color: #fff6f8;
+  padding: 24px 22px 48px;
+  overflow: hidden;
+}
+
+/* Soft Silk Wave Slope at Bottom Right of Hero */
+.hero-wave {
+  position: absolute;
+  right: -10%;
+  bottom: -55px;
+  width: 75%;
+  height: 170px;
+  background: linear-gradient(180deg, rgba(212, 165, 178, 0.32), rgba(145, 102, 115, 0.14));
+  border-radius: 55% 45% 0 0;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+.hero-glow-orb {
+  position: absolute;
+  right: 8%;
+  top: 12%;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 194, 214, 0.28) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+/* Navigation */
+.studio-nav {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 42px;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.nav-links a {
+  color: rgba(255, 240, 244, 0.8);
+  text-decoration: none;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: #ffc2d4;
+}
+
+.nav-pill-btn {
+  background: var(--rose-pill);
+  color: #2c1920;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.nav-pill-btn:hover {
+  background: var(--rose-pill-hover);
+  transform: translateY(-1px);
+}
+
+/* Hero Grid */
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 28px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: rgba(255, 214, 226, 0.78);
+  margin-bottom: 12px;
+}
+
+.hero-copy h1 {
+  font-family: var(--serif);
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: 1.03;
+  letter-spacing: -0.01em;
+  color: #fff5f8;
+  margin-bottom: 16px;
+}
+
+.hero-copy p {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: rgba(255, 232, 239, 0.76);
+  max-width: 390px;
+  margin-bottom: 26px;
+}
+
+.btn-rose-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--rose-pill);
+  color: #2a181f;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(246, 184, 202, 0.28);
+  transition: all 0.22s ease;
+}
+
+.btn-rose-pill:hover {
+  background: var(--rose-pill-hover);
+  transform: translateY(-2px);
+}
+
+/* ================= 3D CRYSTAL BUTTERFLY ================= */
+.butterfly-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 250px;
+  perspective: 950px;
+}
+
+.butterfly-3d {
+  position: relative;
+  width: 280px;
+  height: 230px;
+  transform-style: preserve-3d;
+  transform: rotateX(18deg) rotateY(-16deg) rotateZ(-14deg);
+  animation: floatButterfly 5.5s ease-in-out infinite;
+}
+
+.butterfly-halo {
+  position: absolute;
+  inset: 15%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 205, 222, 0.55), transparent 70%);
+  filter: blur(18px);
+  transform: translateZ(-20px);
+}
+
+.wing-group {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 0 14px rgba(255, 190, 212, 0.65));
+}
+
+.wing-left {
+  left: 0;
+  transform-origin: 96% 50%;
+  animation: flapLeft 3.4s ease-in-out infinite;
+}
+
+.wing-right {
+  right: 0;
+  transform-origin: 4% 50%;
+  animation: flapRight 3.4s ease-in-out infinite;
+}
+
+.wing-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.butterfly-body {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  transform: translateX(-50%) translateZ(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.thorax {
+  width: 8px;
+  height: 24px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff, #f6b8ca);
+  box-shadow: 0 0 12px #ffc2d4;
+}
+
+.abdomen {
+  width: 6px;
+  height: 46px;
+  margin-top: 2px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffd6e2, rgba(246, 184, 202, 0.45));
+  box-shadow: 0 0 10px rgba(255, 194, 212, 0.7);
+}
+
+.antenna {
+  position: absolute;
+  top: -22px;
+  width: 18px;
+  height: 24px;
+  border-top: 1.5px solid rgba(255, 230, 238, 0.85);
+  border-radius: 50%;
+}
+
+.antenna-l {
+  left: -14px;
+  transform: rotate(-20deg);
+}
+
+.antenna-r {
+  right: -14px;
+  transform: rotate(20deg);
+}
+
+@keyframes floatButterfly {
+  0%, 100% {
+    transform: rotateX(18deg) rotateY(-16deg) rotateZ(-14deg) translateY(0px);
+  }
+  50% {
+    transform: rotateX(22deg) rotateY(-10deg) rotateZ(-10deg) translateY(-10px);
+  }
+}
+
+@keyframes flapLeft {
+  0%, 100% {
+    transform: rotateY(24deg);
+  }
+  50% {
+    transform: rotateY(54deg);
+  }
+}
+
+@keyframes flapRight {
+  0%, 100% {
+    transform: rotateY(-18deg);
+  }
+  50% {
+    transform: rotateY(-48deg);
+  }
+}
+
+/* ================= BLUSH EDITORIAL BODY ================= */
+.blush-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.studio-error {
+  background: #fde8ec;
+  border: 1px solid #e598ad;
+  color: #8f2442;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+}
+
+/* Dual Panels */
+.dual-panels {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.studio-panel {
+  background: var(--blush-card);
+  border: 1px solid rgba(226, 188, 200, 0.65);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.section-kicker {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #a98691;
+  margin-bottom: 12px;
+}
+
+.serif-heading {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.12;
+  color: #2b1c22;
+  margin-bottom: 10px;
+}
+
+.panel-desc {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  margin-bottom: 18px;
+}
+
+/* Editorial Form */
+.editorial-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.field-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field-row label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #8f6d78;
+}
+
+.field-row input,
+.field-row select {
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1px solid #e3c1cc;
+  background: #fff9fb;
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  color: #2b1c22;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field-row input:focus,
+.field-row select:focus {
+  border-color: #d97c98;
+  box-shadow: 0 0 0 3px rgba(246, 184, 202, 0.35);
+}
+
+.editorial-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.btn-editorial-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: #2b1c22;
+  color: #fff5f8;
+  border: none;
+  border-radius: 999px;
+  padding: 11px 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-editorial-submit:hover {
+  background: #4a2f39;
+}
+
+.btn-editorial-cancel {
+  background: transparent;
+  border: 1px solid #cfa5b3;
+  color: #6b4c56;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+/* Capabilities / Categories Right List */
+.capability-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.cap-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.cap-icon {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #ddb5c2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: #9e6f7e;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.cap-item h4 {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #2b1c22;
+  margin-bottom: 2px;
+}
+
+.cap-item p {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+/* ================= GALLERY / RECENT WORK ================= */
+.gallery-section {
+  background: var(--blush-card);
+  border: 1px solid rgba(226, 188, 200, 0.65);
+  border-radius: 18px;
+  padding: 22px;
+}
+
+.gallery-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.gallery-header .section-kicker {
+  margin-bottom: 0;
+}
+
+.view-all-btn {
+  background: none;
+  border: none;
+  color: #9a7480;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+}
+
+.view-all-btn:hover {
+  color: #2b1c22;
+}
+
+.recent-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.gallery-card {
+  background: #fff9fb;
+  border: 1px solid #ebd0d9;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(173, 108, 128, 0.14);
+}
+
+/* Mini Aesthetic Silk Thumbnail */
+.gallery-visual {
+  position: relative;
+  height: 92px;
+  background: linear-gradient(135deg, #eed5dd 0%, #dfc0ca 52%, #cfa7b4 100%);
+  overflow: hidden;
+  padding: 10px;
+}
+
+.silk-dune {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 28% 25%, rgba(255, 248, 250, 0.72), transparent 60%),
+    radial-gradient(circle at 80% 85%, rgba(164, 112, 128, 0.38), transparent 55%);
+}
+
+.glass-pedestal {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.gallery-badge {
+  background: rgba(255, 250, 252, 0.85);
+  backdrop-filter: blur(6px);
+  color: #5b3b46;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.gallery-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.gallery-body h3 {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #2b1c22;
+}
+
+.gallery-price {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #9c4d66;
+}
+
+.gallery-actions {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #f2dfe5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.link-action {
+  background: none;
+  border: none;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #6f4b57;
+  cursor: pointer;
+}
+
+.link-action:hover {
+  color: #2b1c22;
+}
+
+.link-action.danger {
+  color: #b83b58;
+}
+
+.dot-sep {
+  color: #cfa9b5;
+  font-size: 0.75rem;
+}
+
+.studio-status {
+  text-align: center;
+  padding: 28px;
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+}
+
+/* ================= BOTTOM CTA BANNER ================= */
+.cta-banner {
+  background: linear-gradient(135deg, #f8d4df 0%, #f5c6d4 100%);
+  border-radius: 16px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.cta-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sparkle-icon {
+  font-size: 1.5rem;
+  color: #9e6274;
+}
+
+.cta-left p {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.18;
+  color: #2b1c22;
+}
+
+.cta-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.student-credit {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6b4854;
+}
+
+/* ================= RESPONSIVE BREAKPOINTS ================= */
+@media (min-width: 768px) {
+  .obsidian-backdrop {
+    padding: 36px 24px;
+  }
+
+  .hero-section {
+    padding: 28px 42px 58px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+
+  .hero-copy h1 {
+    font-size: 3.7rem;
+  }
+
+  .butterfly-3d {
+    width: 320px;
+    height: 260px;
+  }
+
+  .blush-body {
+    padding: 26px;
+  }
+
+  .dual-panels {
+    grid-template-columns: 1.08fr 0.92fr;
+  }
+
+  .field-split {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .recent-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cta-banner {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .recent-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
