@@ -1,0 +1,13 @@
+﻿node_modules/
+*.docx
+buat_laporan.py
+d721db29-5ab7-4990-9deb-bc2285f180ae.jpg
+
+# JavaFX
+target/
+*.class
+
+# C# WPF
+bin/
+obj/
+.vscode/
